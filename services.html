@@ -1,38 +1,158 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servicios</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios - Anerix Software</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <h1 class="logo">Anerix Software</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html">Sobre nosotros</a></li>
-                    <li><a href="services.html">Servicios</a></li>
-                    <li><a href="contact.html">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
+  <!-- LOADER -->
+  <div id="loader">
+    <img src="Imagenes/Logo Circulitos.png" alt="Logo Anerix">
+  </div>
 
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Anerix Software</h1>
+      <span class="menu-toggle">
+        <img src="Imagenes/Logo Circulitos.png" alt="Menú">
+      </span>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="services.html" class="active">Servicios</a></li>
+          <li><a href="proyects.html">Proyectos</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <!-- HERO -->
+  <section class="hero" style="height:50vh;">
+    <div>
+      <h2>Nuestros Servicios</h2>
+      <p>Soluciones digitales que impulsan tu negocio al siguiente nivel.</p>
+    </div>
+  </section>
 
+  <!-- SERVICIOS -->
+  <section class="about">
+    <h2>Lo que ofrecemos</h2>
+    <div class="about-content">
+      <div>
+        <i class="fas fa-laptop-code fa-2x"></i>
+        <h3>Desarrollo Web</h3>
+        <p>Diseñamos páginas modernas, seguras y totalmente adaptables a cualquier dispositivo.</p>
+      </div>
+      <div>
+        <i class="fas fa-mobile-alt fa-2x"></i>
+        <h3>Aplicaciones Móviles</h3>
+        <p>Apps innovadoras para iOS y Android que acercan tu marca a tus clientes.</p>
+      </div>
+      <div>
+        <i class="fas fa-cloud fa-2x"></i>
+        <h3>Soluciones en la Nube</h3>
+        <p>Infraestructura escalable, segura y de alto rendimiento para tu empresa.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- PLANES / BENEFICIOS -->
+  <section class="about about-extra">
+    <h2>¿Por qué elegirnos?</h2>
+    <div class="about-flex">
+      <div class="box">
+        <i class="fas fa-rocket fa-2x"></i>
+        <h3>Innovación</h3>
+        <p>
+          Aplicamos las últimas tendencias tecnológicas para que tu negocio siempre esté un paso adelante.
+        </p>
+      </div>
+      <div class="box">
+        <i class="fas fa-handshake fa-2x"></i>
+        <h3>Confianza</h3>
+        <p>
+          Nuestro compromiso es entregar resultados de calidad, cumpliendo plazos y expectativas.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- PLANES DE PRECIOS -->
+  <section class="about about-extra">
+    <h2>Planes de servicio</h2>
+    <div class="about-flex">
+      <!-- PLAN BÁSICO -->
+      <div class="box">
+        <h3>Básico</h3>
+        <p class="price">$199 / mes</p>
+        <ul>
+          <li>✔ Página web sencilla</li>
+          <li>✔ Dominio y hosting</li>
+          <li>✔ Soporte básico</li>
+        </ul>
+        <a href="contact.html" class="btn">Elegir plan</a>
+      </div>
+      <!-- PLAN PRO -->
+      <div class="box" style="border:2px solid #00f;">
+        <h3>Pro</h3>
+        <p class="price">$499 / mes</p>
+        <ul>
+          <li>✔ Web profesional</li>
+          <li>✔ App móvil incluida</li>
+          <li>✔ Soporte prioritario</li>
+        </ul>
+        <a href="contact.html" class="btn">Elegir plan</a>
+      </div>
+      <!-- PLAN PREMIUM -->
+      <div class="box">
+        <h3>Premium</h3>
+        <p class="price">$999 / mes</p>
+        <ul>
+          <li>✔ Web + App personalizada</li>
+          <li>✔ IA y automatización</li>
+          <li>✔ Consultoría dedicada</li>
+        </ul>
+        <a href="contact.html" class="btn">Elegir plan</a>
+      </div>
+    </div>
+  </section>
 
+  <!-- CTA -->
+  <section class="hero" style="height:40vh;">
+    <div>
+      <h2>¿Quieres llevar tu proyecto al siguiente nivel?</h2>
+      <p>Contáctanos y empecemos a construir juntos.</p>
+      <a href="contact.html" class="btn">Solicita una reunión</a>
+    </div>
+  </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre nosotros</a></li>
+      <li><a href="services.html">Servicios</a></li>
+      <li><a href="proyects.html">Proyectos</a></li>
+      <li><a href="contact.html">Contacto</a></li>
+    </div>
+    <div class="social"> 
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>&copy; 2025 Anerix Software. Todos los derechos reservados.</p>
+  </footer>
 
-
-    <script src="JavaScript.js"></script>
+  <!-- JS -->
+  <script src="JavaScript.js"></script>
 </body>
-
 </html>

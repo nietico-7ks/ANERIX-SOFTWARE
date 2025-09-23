@@ -1,45 +1,154 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Anerix Software</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* EXTRA solo para esta página */
+    .contact-section {
+      padding: 60px 20px;
+      background: #f8f9fa;
+      text-align: center;
+    }
+    .contact-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 20px;
+    }
+    .contact-container {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .contact-info, .contact-form {
+      flex: 1 1 400px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .contact-info h3, .contact-form h3 {
+      margin-bottom: 15px;
+    }
+    .contact-info p {
+      margin: 8px 0;
+    }
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .contact-form input, 
+    .contact-form textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+    }
+    .contact-form button {
+      padding: 12px;
+      background: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: #0056b3;
+    }
+  </style>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <h1 class="logo">Anerix Software</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html">Sobre nosotros</a></li>
-                    <li><a href="services.html">Servicios</a></li>
-                    <li><a href="contact.html">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
+  <!-- LOADER -->
+  <div id="loader">
+    <img src="Imagenes/Logo Circulitos.png" alt="Logo Anerix">
+  </div>
 
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Anerix Software</h1>
+      <span class="menu-toggle">
+        <img src="Imagenes/Logo Circulitos.png" alt="Menú">
+      </span>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="proyects.html">Proyectos</a></li>
+          <li><a href="contact.html" class="active">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <!-- HERO -->
+  <section class="hero" style="height:50vh;">
+    <div>
+      <h2>Contáctanos</h2>
+      <p>Estamos aquí para ayudarte a hacer realidad tu proyecto.</p>
+    </div>
+  </section>
 
+  <!-- SECCIÓN CONTACTO -->
+  <section class="contact-section">
+    <h2>Ponte en contacto</h2>
+    <div class="contact-container">
+      
+      <!-- INFO -->
+      <div class="contact-info">
+        <h3>Información de contacto</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Medellín, Colombia</p>
+        <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+        <p><i class="fas fa-envelope"></i> contacto@anerix.com</p>
+        <p><i class="fas fa-clock"></i> Lunes - Viernes: 9:00am - 6:00pm</p>
+      </div>
 
+      <!-- FORMULARIO -->
+      <div class="contact-form">
+        <h3>Envíanos un mensaje</h3>
+        <form action="#" method="post">
+          <input type="text" name="name" placeholder="Tu nombre" required>
+          <input type="email" name="email" placeholder="Tu correo" required>
+          <textarea name="message" rows="5" placeholder="Tu mensaje..." required></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
 
+    </div>
+  </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre nosotros</a></li>
+      <li><a href="services.html">Servicios</a></li>
+      <li><a href="proyects.html">Proyectos</a></li>
+      <li><a href="contact.html">Contacto</a></li>
+    </div>
+    <div class="social"> 
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>&copy; 2025 Anerix Software. Todos los derechos reservados.</p>
+  </footer>
 
-
-
-
-
-
-
-
-
-
-    <script src="JavaScript.js"></script>
+  <!-- JS -->
+  <script src="JavaScript.js"></script>
 </body>
-
 </html>

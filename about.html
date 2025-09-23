@@ -1,45 +1,153 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acerca de</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Nosotros - Anerix Software</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
 
-    <header>
-        <div class="container">
-            <h1 class="logo">Anerix Software</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html">Sobre nosotros</a></li>
-                    <li><a href="services.html">Servicios</a></li>
-                    <li><a href="contact.html">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <!-- LOADER -->
+  <div id="loader">
+    <img src="Imagenes/Logo Circulitos.png" alt="Logo Anerix">
+  </div>
 
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Anerix Software</h1>
+      <span class="menu-toggle">
+        <img src="Imagenes/Logo Circulitos.png" alt="Menú">
+      </span>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="about.html" class="active">Sobre nosotros</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="proyects.html">Proyectos</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <!-- ABOUT HERO -->
+  <section class="hero" style="height:50vh;">
+    <div>
+      <h2>Conoce a Anerix Software</h2>
+      <p>Nuestra historia, nuestra gente y nuestros valores.</p>
+    </div>
+  </section>
 
+  <!-- ABOUT CONTENT -->
+  <section class="about">
+    <h2>Quiénes somos</h2>
+    <div class="about-content">
+      <div>
+        <h3>Nuestra Historia</h3>
+        <p>
+          Anerix nació con el sueño de crear soluciones digitales que inspiren y transformen empresas. 
+          Desde nuestros inicios hemos trabajado con pasión en proyectos que van desde aplicaciones móviles 
+          hasta plataformas con inteligencia artificial.
+        </p>
+      </div>
+      <div>
+        <h3>Misión</h3>
+        <p>
+          Diseñar, desarrollar y poner en marcha soluciones innovadoras, seguras y escalables, 
+          transformando digitalmente a empresas de todos los sectores y generando impacto positivo en la sociedad.
+        </p>
+      </div>
+      <div>
+        <h3>Visión</h3>
+        <p>
+          Para el 2030 aspiramos a consolidarnos como una compañía de renombre mundial en el desarrollo de software inteligente 
+          y soluciones digitales de alto impacto.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- TEAM SECTION -->
+  <section class="about">
+    <h2>Nuestro Equipo</h2>
+    <div class="about-content">
+      <div>
+        <h3>Juan Pérez</h3>
+        <p>CEO & Fundador. Con más de 10 años de experiencia en el sector tecnológico.</p>
+      </div>
+      <div>
+        <h3>Laura Gómez</h3>
+        <p>CTO. Especialista en inteligencia artificial y arquitecturas en la nube.</p>
+      </div>
+      <div>
+        <h3>Carlos Díaz</h3>
+        <p>Director de Proyectos. Experto en metodologías ágiles y transformación digital.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- EXTRA INFO -->
+  <section class="about">
+    <h2>Nuestros Valores</h2>
+    <div class="about-content">
+      <div>
+        <h3>Innovación</h3>
+        <p>Siempre estamos explorando nuevas tecnologías para ofrecer soluciones de vanguardia.</p>
+      </div>
+      <div>
+        <h3>Compromiso</h3>
+        <p>Cuidamos cada detalle para entregar proyectos de alta calidad y en el menor tiempo posible.</p>
+      </div>
+      <div>
+        <h3>Confianza</h3>
+        <p>Creemos en relaciones a largo plazo basadas en transparencia y resultados.</p>
+      </div>
+    </div>
+  </section>
+  <!-- EXTRA FLEXBOX SECTION -->
+  <section class="about about-extra">
+    <h2>Más sobre nosotros</h2>
+    <div class="about-flex">
+      <div class="box">
+        <h3>Nuestra Cultura</h3>
+        <p>
+          En Anerix fomentamos la creatividad, el aprendizaje constante y el trabajo en equipo. 
+          Creemos que la innovación nace de la colaboración.
+        </p>
+      </div>
+      <div class="box">
+        <h3>Lo que nos hace diferentes</h3>
+        <p>
+          Nos enfocamos en soluciones personalizadas y escalables, acompañando a cada cliente 
+          desde la idea hasta el lanzamiento de su proyecto.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre nosotros</a></li>
+      <li><a href="services.html">Servicios</a></li>
+      <li><a href="proyects.html">Proyectos</a></li>
+      <li><a href="contact.html">Contacto</a></li>
+    </div>
+    <div class="social"> 
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>&copy; 2025 Anerix Software. Todos los derechos reservados.</p>
+  </footer>
 
-
-
-
-
-
-
-
-
-
-    <script src="JavaScript.js"></script>
+  <!-- SCRIPTS -->
+  <script src="JavaScript.js"></script>
 </body>
-
 </html>

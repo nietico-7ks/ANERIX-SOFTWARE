@@ -4,249 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anerix Software</title>
-  <!-- Fuente y Librería de Iconos -->
+  <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    :root {
-      --color-bg: #0a0a0a;
-      --color-text: #f2f2f2;
-      --color-primary: #00aaff;
-      --color-hover: #00e0ff;
-      --color-card: #1e1e1e;
-      --transition: 0.3s ease;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Roboto', sans-serif;
-      background: var(--color-bg);
-      color: var(--color-text);
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    /* LOADER */
-    #loader {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: var(--color-bg);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 1000; flex-direction: column;
-      transition: opacity 1s ease;
-    }
-    #loader img {
-      width: 200px;
-      animation: pulse 2s infinite;
-      filter: drop-shadow(0 0 20px var(--color-primary));
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.1); opacity: 0.8; }
-    }
-
-    /* HEADER */
-    header {
-      background: #111;
-      padding: 15px 0;
-      position: sticky; top: 0; z-index: 999;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
-    }
-    header .container {
-      display: flex; justify-content: space-between; align-items: center;
-      width: 90%; margin: auto;
-    }
-    .logo {
-      font-size: 2em; 
-      font-family: 'Orbitron', sans-serif;
-      color: var(--color-primary); font-weight: bold;
-      text-shadow: 0 0 15px var(--color-primary);
-    }
-    nav ul {
-      list-style: none; display: flex; gap: 25px;
-    }
-    nav ul li a {
-      color: var(--color-text); padding: 8px 12px;
-      transition: var(--transition); font-weight: 500;
-    }
-    nav ul li a:hover {
-      color: var(--color-hover);
-      text-shadow: 0 0 12px var(--color-hover);
-    }
-
-    /* HERO */
-    .hero {
-      height: 90vh;
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('https://picsum.photos/1920/1080?blur') center/cover no-repeat;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 20px;
-    }
-    .hero h2 {
-      font-size: 3em; margin-bottom: 15px;
-      text-shadow: 0 0 25px var(--color-primary);
-    }
-    .hero p { font-size: 1.3em; margin-bottom: 30px; color: #ccc; max-width: 700px; margin: auto; }
-    .hero-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 14px 28px; border-radius: 30px;
-      background: var(--color-primary); color: #fff; font-weight: bold;
-      transition: var(--transition); box-shadow: 0 0 20px var(--color-primary);
-    }
-    .btn:hover {
-      background: var(--color-hover); box-shadow: 0 0 30px var(--color-hover);
-      transform: scale(1.05);
-    }
-    .btn-secondary {
-      background: transparent; border: 2px solid var(--color-primary);
-    }
-    .btn-secondary:hover {
-      background: var(--color-hover); color: #000; border-color: var(--color-hover);
-    }
-
-    /* SECCIONES */
-    section {
-      opacity: 0; transform: translateY(50px);
-      transition: opacity 1s ease, transform 1s ease;
-    }
-    section.visible { opacity: 1; transform: translateY(0); }
-
-    /* ABOUT */
-    .about {
-      padding: 80px 20px; background: #111; text-align: center;
-    }
-    .about h2 {
-      font-size: 2.5em; color: var(--color-primary);
-      margin-bottom: 40px; text-shadow: 0 0 15px var(--color-primary);
-    }
-    .about-content {
-      max-width: 1100px; margin: auto; display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;
-      text-align: left;
-    }
-    .about-content div {
-      background: var(--color-card); padding: 30px; border-radius: 15px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
-      transition: var(--transition);
-    }
-    .about-content div:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 0 20px var(--color-primary);
-    }
-    .about-content h3 { color: var(--color-hover); margin-top: 0; }
-
-    /* SERVICES */
-    .services { padding: 80px 20px; text-align: center; }
-    .services h2 {
-      font-size: 2.5em; margin-bottom: 40px; color: var(--color-primary);
-      text-shadow: 0 0 15px var(--color-primary);
-    }
-    .service-cards {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px; width: 90%; margin: auto;
-    }
-    .card {
-      background: var(--color-card); padding: 35px; border-radius: 15px;
-      transition: var(--transition); cursor: pointer;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
-      text-align: center;
-    }
-    .card i { font-size: 2.5em; color: var(--color-primary); margin-bottom: 15px; }
-    .card:hover {
-      transform: translateY(-10px); box-shadow: 0 0 25px var(--color-primary);
-    }
-    .card h3 { margin-bottom: 15px; color: var(--color-hover); }
-    .card p { color: #ccc; line-height: 1.5; }
-
-    /* PORTAFOLIO */
-    .portfolio { padding: 80px 20px; text-align: center; }
-    .portfolio h2 {
-      font-size: 2.5em; margin-bottom: 40px; color: var(--color-primary);
-    }
-    .portfolio-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px; width: 90%; margin: auto;
-    }
-    .portfolio-item {
-      position: relative; overflow: hidden; border-radius: 15px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
-    }
-    .portfolio-item img { width: 100%; display: block; transition: 0.5s; }
-    .portfolio-item:hover img { transform: scale(1.1); }
-    .portfolio-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: rgba(0,0,0,0.7); color: #fff;
-      padding: 15px; font-size: 1em;
-    }
-
-    /* TESTIMONIOS */
-    .testimonials { padding: 80px 20px; background: #111; text-align: center; }
-    .testimonials h2 { color: var(--color-primary); margin-bottom: 40px; }
-    .testimonial {
-      max-width: 700px; margin: auto; font-style: italic;
-      font-size: 1.2em; color: #ccc;
-    }
-    .testimonial span {
-      display: block; margin-top: 15px; font-weight: bold; color: var(--color-hover);
-    }
-
-    /* CONTACT */
-    .contact { padding: 80px 20px; text-align: center; }
-    .contact h2 { color: var(--color-primary); margin-bottom: 30px; }
-    .contact-info { margin-bottom: 30px; }
-    .contact-info p { margin: 8px 0; }
-    form {
-      max-width: 600px; margin: auto; display: flex; flex-direction: column; gap: 15px;
-    }
-    input, textarea {
-      padding: 14px; border: none; border-radius: 10px;
-      background: var(--color-card); color: var(--color-text); resize: none;
-    }
-    input:focus, textarea:focus {
-      outline: 2px solid var(--color-primary); box-shadow: 0 0 12px var(--color-primary);
-    }
-    button {
-      padding: 14px; border: none; border-radius: 30px;
-      background: var(--color-primary); color: white; font-weight: bold;
-      transition: var(--transition); cursor: pointer;
-    }
-    button:hover { background: var(--color-hover); box-shadow: 0 0 20px var(--color-hover); }
-
-    /* FOOTER */
-    footer {
-      text-align: center; padding: 30px; background: #0d0d0d;
-      font-size: 0.9em; color: #aaa;
-    }
-    .footer-links {
-      margin-bottom: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
-    }
-    .footer-links a { color: #ccc; transition: var(--transition); }
-    .footer-links a:hover { color: var(--color-hover); }
-    .social {
-      margin-top: 10px; display: flex; justify-content: center; gap: 15px;
-    }
-    .social a {
-      color: var(--color-text); font-size: 1.3em; transition: var(--transition);
-    }
-    .social a:hover { color: var(--color-hover); text-shadow: 0 0 10px var(--color-hover); }
-
-    /* RESPONSIVE NAV */
-    .menu-toggle {
-      display: none; cursor: pointer;
-    }
-    .menu-toggle img {
-      width: 35px; height: 35px; object-fit: contain;
-      filter: drop-shadow(0 0 5px var(--color-primary));
-    }
-    @media (max-width: 1082px), (max-width: 780px), (max-width: 480px) {
-      nav ul {
-        flex-direction: column; background: #111;
-        position: absolute; top: 60px; right: 0;
-        width: 220px; padding: 20px;
-        display: none; border-radius: 0 0 10px 10px;
-      }
-      nav ul.active { display: flex; }
-      .menu-toggle { display: block; }
-    }
-  </style>
 </head>
 <body>
 
@@ -264,129 +24,107 @@
       </span>
       <nav>
         <ul>
-          <li><a href="#hero">Inicio</a></li>
-          <li><a href="#about">Sobre nosotros</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#portfolio">Proyectos</a></li>
-          <li><a href="#testimonials">Testimonios</a></li>
-          <li><a href="#contact">Contacto</a></li>
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="proyects.html">Proyectos</a></li>
+          <li><a href="contact.html">Contacto</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <!-- HERO -->
-  <section id="hero" class="hero">
+  <section class="hero">
     <div>
-      <h2>Bienvenido a la página oficial de Anerix Software</h2>
-      <p>Codificamos ideas, creamos futuro. Somos una empresa dedicada al desarrollo de soluciones digitales que transforman negocios y potencian el mundo.</p>
-      <div class="hero-buttons">
-        <a href="#services" class="btn">Nuestros Servicios</a>
-        <a href="#contact" class="btn btn-secondary">Contáctanos</a>
-      </div>
+      <h2>Innovamos el futuro digital</h2>
+      <p>Transformamos tus ideas en software inteligente y soluciones tecnológicas a medida.</p>
+      <a href="about.html" class="btn">Conócenos</a>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="about">
-    <h2>Sobre nosotros</h2>
+  <!-- LO QUE HACEMOS -->
+  <section class="about">
+    <h2>Lo que hacemos</h2>
     <div class="about-content">
       <div>
-        <h3>Misión</h3>
-        <p>En Anerix, nuestro propósito es diseñar, desarrollar y poner en marcha soluciones innovadoras, seguras y escalables, transformando digitalmente a empresas de todos los sectores.</p>
-      </div>
-      <div>
-        <h3>Visión</h3>
-        <p>Para el 2030, aspiramos a consolidarnos como una compañía de renombre mundial en el desarrollo de software inteligente y soluciones digitales de alto impacto.</p>
-      </div>
-      <div>
-        <h3>Valores</h3>
-        <p>Innovación, compromiso, confianza y pasión por la excelencia tecnológica son los pilares que nos guían cada día.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="services">
-    <h2>Servicios</h2>
-    <div class="service-cards">
-      <div class="card">
-        <i class="fa-solid fa-code"></i>
+        <i class="fas fa-laptop-code fa-2x"></i>
         <h3>Desarrollo Web</h3>
-        <p>Aplicaciones modernas, rápidas y seguras con las mejores tecnologías.</p>
+        <p>Diseños modernos, responsivos y optimizados para destacar en internet.</p>
       </div>
-      <div class="card">
-        <i class="fa-solid fa-brain"></i>
-        <h3>Inteligencia Artificial</h3>
-        <p>Soluciones con IA que optimizan procesos y generan ventajas competitivas.</p>
+      <div>
+        <i class="fas fa-mobile-alt fa-2x"></i>
+        <h3>Apps Móviles</h3>
+        <p>Aplicaciones iOS y Android que conectan negocios con sus clientes.</p>
       </div>
-      <div class="card">
-        <i class="fa-solid fa-chalkboard-user"></i>
-        <h3>Consultoría</h3>
-        <p>Asesoría estratégica para impulsar tu transformación digital.</p>
-      </div>
-      <div class="card">
-        <i class="fa-solid fa-mobile-screen"></i>
-        <h3>Aplicaciones Móviles</h3>
-        <p>Apps intuitivas y eficientes que conectan marcas con usuarios.</p>
+      <div>
+        <i class="fas fa-brain fa-2x"></i>
+        <h3>IA & Automatización</h3>
+        <p>Soluciones inteligentes para agilizar procesos y aumentar productividad.</p>
       </div>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="portfolio">
-    <h2>Proyectos</h2>
-    <div class="portfolio-grid">
-      <div class="portfolio-item">
-        <img src="https://picsum.photos/400/300" alt="Proyecto 1">
-        <div class="portfolio-caption">Proyecto 1 - E-commerce</div>
+  <!-- PROYECTOS DESTACADOS -->
+  <section class="about">
+    <h2>Proyectos destacados</h2>
+    <div class="about-content">
+      <div>
+        <h3>SmartShop</h3>
+        <p>Plataforma e-commerce con recomendaciones inteligentes.</p>
       </div>
-      <div class="portfolio-item">
-        <img src="https://picsum.photos/401/300" alt="Proyecto 2">
-        <div class="portfolio-caption">Proyecto 2 - App Móvil</div>
+      <div>
+        <h3>HealthTrack</h3>
+        <p>App móvil para seguimiento de hábitos saludables.</p>
       </div>
-      <div class="portfolio-item">
-        <img src="https://picsum.photos/402/300" alt="Proyecto 3">
-        <div class="portfolio-caption">Proyecto 3 - Inteligencia Artificial</div>
+      <div>
+        <h3>EduConnect</h3>
+        <p>Portal educativo con herramientas interactivas y análisis de datos.</p>
       </div>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+      <a href="proyects.html" class="btn">Ver más proyectos</a>
     </div>
   </section>
 
   <!-- TESTIMONIOS -->
-  <section id="testimonials" class="testimonials">
-    <h2>Testimonios</h2>
-    <div class="testimonial" id="testimonial">
-      "Anerix transformó nuestro negocio digital en tiempo récord. Un equipo profesional y apasionado."
-      <span>- Cliente 1</span>
+  <section class="about">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="about-content">
+      <div>
+        <p>"Anerix transformó nuestra empresa con su software a medida. Profesionales 100% recomendados."</p>
+        <strong>- María Rodríguez, CEO TechCo</strong>
+      </div>
+      <div>
+        <p>"El equipo nos entregó una app increíble, fácil de usar y lista en tiempo récord."</p>
+        <strong>- Juan López, Fundador FitLife</strong>
+      </div>
+      <div>
+        <p>"Más que un proveedor, son aliados estratégicos. Confiamos plenamente en Anerix."</p>
+        <strong>- Laura Martínez, Directora EduNet</strong>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <h2>Contacto</h2>
-    <div class="contact-info">
-      <p><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</p>
-      <p><i class="fa-solid fa-envelope"></i> contacto@anerix.com</p>
-      <p><i class="fa-solid fa-phone"></i> +57 300 000 0000</p>
+  <!-- CALL TO ACTION -->
+  <section class="hero" style="height:40vh;">
+    <div>
+      <h2>¿Listo para impulsar tu proyecto?</h2>
+      <p>Contáctanos y llevemos tus ideas al siguiente nivel.</p>
+      <a href="contact.html" class="btn">Hablemos</a>
     </div>
-    <form id="contactForm">
-      <input type="text" placeholder="Tu nombre" required>
-      <input type="email" placeholder="Tu correo" required>
-      <textarea rows="4" placeholder="Tu mensaje" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-links">
-      <a href="#hero">Inicio</a>
-      <a href="#about">Sobre nosotros</a>
-      <a href="#services">Servicios</a>
-      <a href="#portfolio">Proyectos</a>
-      <a href="#contact">Contacto</a>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Sobre nosotros</a></li>
+      <li><a href="services.html">Servicios</a></li>
+      <li><a href="proyects.html">Proyectos</a></li>
+      <li><a href="contact.html">Contacto</a></li>
     </div>
-    <div class="social">
+    <div class="social"> 
       <a href="#"><i class="fab fa-facebook"></i></a>
       <a href="#"><i class="fab fa-twitter"></i></a>
       <a href="#"><i class="fab fa-linkedin"></i></a>
@@ -395,49 +133,7 @@
     <p>&copy; 2025 Anerix Software. Todos los derechos reservados.</p>
   </footer>
 
-  <!-- SCRIPTS -->
-  <script>
-    // Loader
-    window.addEventListener("load", () => {
-      const loader = document.getElementById("loader");
-      loader.style.opacity = "0";
-      setTimeout(() => loader.style.display = "none", 1000);
-    });
-
-    // Animaciones al hacer scroll
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.1 });
-    sections.forEach(sec => observer.observe(sec));
-
-    // Testimonios (rotación automática)
-    const testimonios = [
-      { texto: '"Anerix transformó nuestro negocio digital en tiempo récord. Un equipo profesional y apasionado."', autor: "- Cliente 1" },
-      { texto: '"Gracias a Anerix logramos digitalizar procesos clave con soluciones eficientes."', autor: "- Cliente 2" },
-      { texto: '"Innovación y calidad en cada paso. 100% recomendados."', autor: "- Cliente 3" }
-    ];
-    let index = 0;
-    setInterval(() => {
-      index = (index + 1) % testimonios.length;
-      document.getElementById("testimonial").innerHTML = `
-        ${testimonios[index].texto}<span>${testimonios[index].autor}</span>
-      `;
-    }, 5000);
-
-    // Formulario
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("Gracias por contactarnos. Te responderemos pronto.");
-      e.target.reset();
-    });
-
-    // Menú responsive
-    document.querySelector(".menu-toggle").addEventListener("click", () => {
-      document.querySelector("nav ul").classList.toggle("active");
-    });
-  </script>
+  <!-- JS -->
+  <script src="JavaScript.js"></script>
 </body>
 </html>
